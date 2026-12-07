@@ -12,6 +12,9 @@
 @description('Storage account name (globally unique, 3-24 lowercase letters and digits).')
 param name string = 'stsiwekcloudmedia'
 
+@description('Custom domain in front of the blob endpoint (proxied through Cloudflare).')
+param customDomain string = 'media.siwek.cloud'
+
 @description('Region. Same as the rest of the site.')
 param location string = 'westeurope'
 
@@ -27,6 +30,13 @@ resource account 'Microsoft.Storage/storageAccounts@2023-05-01' = {
     allowBlobPublicAccess: true
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
+    // media.siwek.cloud is a proxied Cloudflare CNAME to this account. Validation goes through the
+    // DNS-only record asverify.media -> asverify.<account>.blob.core.windows.net (useSubDomainName).
+    // Azure has no certificate for this name: Cloudflare must reach the origin in "Full" (not strict) mode.
+    customDomain: {
+      name: customDomain
+      useSubDomainName: true
+    }
   }
   tags: {
     workload: 'siwek.cloud'
@@ -52,4 +62,4 @@ resource media 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-0
 }
 
 @description('Base URL for files in the media container.')
-output mediaBaseUrl string = '${account.properties.primaryEndpoints.blob}media/'
+output mediaBaseUrl string = 'https://${customDomain}/media/'
