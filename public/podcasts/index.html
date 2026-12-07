@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcasts — Paweł Siwek · Principal Product Architect at Dynatrace · Azure MVP</title>
+<meta name="description" content="Podcast episodes from Paweł Siwek. First up (in Polish): dark software factories and autonomous code — how AI is rebuilding software development.">
+<meta property="og:title" content="Podcasts — Paweł Siwek · Azure MVP">
+<meta property="og:description" content="Podcast episodes. First up (in Polish): dark software factories and autonomous code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siwek.cloud/podcasts/">
+<meta property="og:image" content="https://siwek.cloud/logo/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Podcasts — Paweł Siwek · Azure MVP">
+<meta name="twitter:description" content="Podcast episodes. First up (in Polish): dark software factories and autonomous code.">
+<meta name="twitter:image" content="https://siwek.cloud/logo/favicon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16.png">
+<link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Archivo+Narrow:wght@700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<!-- Plain static page: no dc runtime here, so the player script below can bind to the markup directly. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0B0E18; }
+  a { color: #5BC9B0; text-decoration: none; }
+  a:hover { color: #88CAB6; }
+  .page { font-family: Archivo, sans-serif; background: #0B0E18; color: #FFFFFF; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 0 20px 80px; position: relative; overflow: hidden; }
+  .scanlines { position: fixed; inset: 0; pointer-events: none; z-index: 3; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.16) 3px, rgba(0,0,0,0) 4px); }
+  .wrap { width: 100%; max-width: 1120px; position: relative; z-index: 2; }
+  .site-header { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+  .brand { display: flex; align-items: center; gap: 14px; color: #FFFFFF; }
+  .brand:hover { color: #FFFFFF; }
+  .brand img { width: 40px; height: 40px; image-rendering: pixelated; }
+  .brand-name { font-family: Anton, sans-serif; font-size: 22px; line-height: 1; text-transform: uppercase; }
+  .brand-name span { color: #5BC9B0; }
+  .brand-role { font-family: 'Archivo Narrow', sans-serif; font-size: 10px; letter-spacing: 0.2em; color: #6C7285; }
+  .site-nav { display: flex; gap: 22px; align-items: center; font-family: 'Archivo Narrow', sans-serif; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .site-nav a { color: #C5C6CB; }
+  .site-nav a:hover, .site-nav a[aria-current] { color: #5BC9B0; }
+  .hero { display: flex; flex-direction: column; gap: 10px; padding: 18px 0 26px; }
+  .kicker { font-family: 'Archivo Narrow', sans-serif; font-size: 13px; letter-spacing: 0.22em; color: #5BC9B0; }
+  .hero h1 { margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(38px, 7vw, 86px); line-height: 0.92; text-transform: uppercase; }
+  .hero p { margin: 0; max-width: 640px; font-size: 15px; line-height: 1.6; color: #C5C6CB; }
+  .episodes { display: flex; flex-direction: column; gap: 22px; padding-top: 14px; }
+  .site-footer { padding-top: 56px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; font-family: 'Archivo Narrow', sans-serif; font-size: 12px; letter-spacing: 0.14em; color: #6C7285; }
+  @media (max-width: 767.98px) {
+    .site-header { flex-wrap: wrap; justify-content: flex-start; gap: 14px 24px; }
+    .site-nav { flex-wrap: wrap; gap: 10px 18px; }
+  }
+
+  /* ===== Podcast player (handoff snippet; tokens mapped onto the site palette) ===== */
+  .pod {
+    --panel: #121829; --line: #26304B; --accent: #5BC9B0; --ink: #FFFFFF; --muted: #6C7285;
+    background: var(--panel, #131a2e);
+    border: 1px solid var(--line, #1c2540);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    max-width: 640px;
+    font-family: inherit;
+  }
+  .pod-tag {
+    font-size: .68rem;
+    letter-spacing: .18em;
+    color: var(--accent, #5BC9B0);
+    text-transform: uppercase;
+  }
+  .pod-title {
+    margin: .35rem 0 .2rem;
+    font-size: 1.05rem;
+    letter-spacing: .03em;
+    color: var(--ink, #e8eaf2);
+    text-transform: uppercase;
+  }
+  .pod-meta {
+    margin: 0 0 .9rem;
+    font-size: .78rem;
+    color: var(--muted, #9aa0b4);
+  }
+  .pod-player {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    flex-wrap: wrap;
+  }
+  .pod-btn {
+    font: inherit;
+    width: 44px; height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent;
+    color: var(--accent, #5BC9B0);
+    border: 2px solid currentColor;
+    border-radius: 9px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 5px currentColor);
+    flex: 0 0 auto;
+  }
+  .pod-btn:hover { color: var(--ink, #e8eaf2); }
+  .pod-speed { width: auto; min-width: 44px; padding: 0 .55rem; font-size: .8rem; }
+  .pod-track { flex: 1 1 220px; min-width: 180px; }
+  .pod-times {
+    display: flex; justify-content: space-between;
+    font-size: .72rem; color: var(--muted, #9aa0b4);
+    margin-top: .3rem;
+    font-variant-numeric: tabular-nums;
+  }
+  #podSeek {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 8px;
+    background: var(--line, #1c2540);
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+  }
+  #podSeek::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px;
+    background: var(--accent, #5BC9B0);
+    border-radius: 2px;
+    box-shadow: 0 0 6px var(--accent, #5BC9B0);
+  }
+  #podSeek::-moz-range-thumb {
+    width: 14px; height: 14px; border: none;
+    background: var(--accent, #5BC9B0);
+    border-radius: 2px;
+    box-shadow: 0 0 6px var(--accent, #5BC9B0);
+  }
+  /* Addition to the snippet: provenance line under the player */
+  .pod-note {
+    margin: .9rem 0 0;
+    padding-top: .7rem;
+    border-top: 1px solid var(--line, #1c2540);
+    font-size: .72rem;
+    color: var(--muted, #9aa0b4);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="scanlines"></div>
+
+  <header class="site-header wrap">
+    <a class="brand" href="/">
+      <img src="/logo/siwek-cloud-mark.svg" alt="siwek.cloud">
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span class="brand-name">SIWEK<span>.CLOUD</span></span>
+        <span class="brand-role">PRINCIPAL PRODUCT ARCHITECT · DYNATRACE · AZURE MVP</span>
+      </div>
+    </a>
+    <nav class="site-nav">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/waf/">Talks &amp; open source</a>
+      <a href="/podcasts/" aria-current="page">Podcasts</a>
+    </nav>
+  </header>
+
+  <section class="hero wrap">
+    <span class="kicker">LISTEN · NEWEST FIRST</span>
+    <h1>Pod<span style="color: #5BC9B0;">casts</span></h1>
+    <p>Audio companions to my talks. Playback position is remembered in this browser, so you can pause and pick up later.</p>
+  </section>
+
+  <!-- EPISODES: newest first. The player script below drives a single episode by id;
+       generalize it (class-based, one instance per .pod) when adding a second one. -->
+  <main class="episodes wrap">
+    <section class="pod" id="podcast" lang="pl">
+      <span class="pod-tag">Podcast &middot; PL</span>
+      <h2 class="pod-title">Ciemne fabryki oprogramowania i autonomiczny kod</h2>
+      <p class="pod-meta" id="podMeta">39 min &middot; jak AI przebudowuje wytwarzanie oprogramowania</p>
+      <div class="pod-player">
+        <button class="pod-btn" id="podPlay" aria-label="Odtwarzaj">&#9654;</button>
+        <div class="pod-track">
+          <input type="range" id="podSeek" min="0" max="2348" value="0" step="1" aria-label="Przewijanie">
+          <div class="pod-times"><span id="podCur">00:00</span><span id="podDur">39:08</span></div>
+        </div>
+        <button class="pod-btn pod-speed" id="podSpeed" aria-label="Pr&#281;dko&#347;&#263; odtwarzania">1&times;</button>
+      </div>
+      <p class="pod-note">Odcinek powsta&#322; z pomoc&#261; Gemini Notebooks.</p>
+      <!-- Audio lives in Blob Storage (infra/media-storage.bicep), not in the repo. -->
+      <audio id="podAudio" preload="metadata" src="https://media.siwek.cloud/media/ciemne-fabryki-oprogramowania-i-autonomiczny-kod.m4a"></audio>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 1993–<span class="js-year">2026</span> Paweł Siwek · Gdańsk, Poland</span>
+    <span>This site runs on Azure Static Web Apps free tier. Monthly bill: €0.00. Cost optimization starts at home.</span>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll(".js-year").forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
+(function () {
+  var audio = document.getElementById("podAudio");
+  var btn = document.getElementById("podPlay");
+  var seek = document.getElementById("podSeek");
+  var cur = document.getElementById("podCur");
+  var dur = document.getElementById("podDur");
+  var spd = document.getElementById("podSpeed");
+  var meta = document.getElementById("podMeta");
+  var speeds = [1, 1.25, 1.5, 2];
+  var si = 0;
+  var seeking = false;
+
+  function fmt(t) {
+    t = Math.max(0, Math.round(t));
+    var m = Math.floor(t / 60), s = t % 60;
+    return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }
+
+  btn.addEventListener("click", function () {
+    if (audio.paused) { audio.play(); } else { audio.pause(); }
+  });
+  audio.addEventListener("play", function () { btn.innerHTML = "&#10074;&#10074;"; btn.setAttribute("aria-label", "Pauza"); });
+  audio.addEventListener("pause", function () { btn.innerHTML = "&#9654;"; btn.setAttribute("aria-label", "Odtwarzaj"); });
+  audio.addEventListener("loadedmetadata", function () {
+    seek.max = Math.round(audio.duration);
+    dur.textContent = fmt(audio.duration);
+  });
+  audio.addEventListener("timeupdate", function () {
+    if (seeking) return;
+    seek.value = Math.round(audio.currentTime);
+    cur.textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener("ended", function () { seek.value = 0; cur.textContent = "00:00"; });
+  audio.addEventListener("error", function () {
+    meta.textContent = "Audio chwilowo niedost\u0119pne.";
+    btn.disabled = true; seek.disabled = true; spd.disabled = true;
+  });
+  seek.addEventListener("input", function () { seeking = true; cur.textContent = fmt(seek.value); });
+  seek.addEventListener("change", function () { audio.currentTime = Number(seek.value); seeking = false; });
+  spd.addEventListener("click", function () {
+    si = (si + 1) % speeds.length;
+    audio.playbackRate = speeds[si];
+    spd.innerHTML = String(speeds[si]).replace(".", ",") + "&times;";
+  });
+
+  // Addition to the snippet: remember the position in localStorage so a pause
+  // survives a reload or a later visit.
+  var KEY = "siwek.cloud:podcast:ciemne-fabryki:pos";
+  var lastSaved = -1;
+  function save() {
+    var t = Math.floor(audio.currentTime);
+    if (t === lastSaved) return;
+    lastSaved = t;
+    try { localStorage.setItem(KEY, String(t)); } catch (e) {}
+  }
+  function restore() {
+    var t = 0;
+    try { t = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+    if (t > 0 && t < audio.duration - 5) {
+      audio.currentTime = t;
+      seek.value = t;
+      cur.textContent = fmt(t);
+    }
+  }
+  if (audio.readyState >= 1) { restore(); } else { audio.addEventListener("loadedmetadata", restore); }
+  audio.addEventListener("timeupdate", function () {
+    if (!audio.paused && !seeking && Math.abs(audio.currentTime - lastSaved) >= 5) save();
+  });
+  audio.addEventListener("pause", save);
+  audio.addEventListener("seeked", save);
+  window.addEventListener("pagehide", function () { if (audio.currentTime > 0) save(); });
+  audio.addEventListener("ended", function () {
+    lastSaved = -1;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

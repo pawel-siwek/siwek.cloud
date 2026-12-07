@@ -3,12 +3,16 @@
   "trailingSlash": "auto",
   "routes": [
     { "route": "/waf", "redirect": "/waf/", "statusCode": 301 },
+    { "route": "/podcasts", "redirect": "/podcasts/", "statusCode": 301 },
     { "route": "/support.js", "headers": { "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400" } },
     { "route": "/logo/*", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
     { "route": "/assets/*", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
     { "route": "/blog/_astro/*", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
     { "route": "/build.json", "headers": { "Cache-Control": "no-cache" } }
   ],
+  "mimeTypes": {
+    ".m4a": "audio/mp4"
+  },
   "responseOverrides": {
     "404": { "rewrite": "/404.html" }
   },
