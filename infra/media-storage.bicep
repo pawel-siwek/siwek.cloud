@@ -36,6 +36,11 @@ resource account 'Microsoft.Storage/storageAccounts@2023-05-01' = {
 resource blobs 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
   parent: account
   name: 'default'
+  properties: {
+    // Anonymous requests carry no x-ms-version, and the legacy default version answers
+    // "Range: bytes=0-" with a plain 200 and no Accept-Ranges, so browsers refuse to seek.
+    defaultServiceVersion: '2023-11-03'
+  }
 }
 
 resource media 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
