@@ -68,6 +68,7 @@
       <a href="#talks" style="color: #C5C6CB;">Talks</a>
       <a href="#code" style="color: #C5C6CB;">Open source</a>
       <a href="/blog/" style="color: #C5C6CB;">Blog</a>
+      <a href="/podcasts/" style="color: #C5C6CB;">Podcasts</a>
     </nav>
   </header>
 
@@ -88,21 +89,7 @@
       <h2 style="margin: 0; font-family: Anton, sans-serif; font-size: 30px; text-transform: uppercase;">Talks I give</h2>
     </div>
 
-    <!-- TODO(pawel): confirm title and description; add a link once the faculty publishes the announcement -->
-    <div class="reveal talk-card" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; background: #121829; border: 1px solid #26304B; border-left: 3px solid #FFC000; padding: 24px;" style-hover="border-color: #FFC000;">
-      <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
-        <div class="talk-meta" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; font-family: 'Archivo Narrow', sans-serif; font-size: 12px; letter-spacing: 0.16em; color: #6C7285;">
-          <span style="color: #FFC000;">PL</span><span>GUEST SESSION</span><span>45–50 MIN + Q&amp;A</span><span style="color: #FFC000; border: 1px solid #FFC000; padding: 2px 6px;">UPCOMING</span>
-        </div>
-        <span class="talk-title" style="font-family: Anton, sans-serif; font-size: 26px; line-height: 1.06; text-transform: uppercase;">Za kulisami chmury <span style="color: #FFC000;">i dark factory</span></span>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5; color: #C5C6CB;">Gdańsk University of Technology, Faculty of Management and Economics · <em>Za kulisami biznesu</em> series · <span style="white-space: nowrap;">Dec 8, 2026, 13:15–14:45</span></span>
-        <span style="font-size: 15px; line-height: 1.6; color: #C5C6CB;">How AI rebuilt software development at Dynatrace in twelve months: what people do, what agents do, and where the decision and the responsibility sit. Told through Bluebox, the production agent system I architect.</span>
-        <span style="font-size: 15px; line-height: 1.6; color: #C5C6CB;">Delivered in Polish, for students of business analytics and management, so it covers requirements, decomposition and product management as much as code.</span>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">AI</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Dark factory</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Agents</span></div>
-      </div>
-    </div>
-
-    <!-- TODO(pawel): confirm time zone of the 10:00 slot and swap in the Sessionize abstract text -->
+    <!-- TODO(pawel): confirm time zone of the 10:00 slot -->
     <div class="reveal talk-card" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; background: #121829; border: 1px solid #26304B; border-left: 3px solid #FFC000; padding: 24px;" style-hover="border-color: #FFC000;">
       <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
         <div class="talk-meta" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; font-family: 'Archivo Narrow', sans-serif; font-size: 12px; letter-spacing: 0.16em; color: #6C7285;">
@@ -111,10 +98,12 @@
         <span class="talk-title" style="font-family: Anton, sans-serif; font-size: 26px; line-height: 1.06; text-transform: uppercase;">Observability on Azure alone. <span style="color: #FFC000;">In 2027, is that finally a statement rather than a question?</span></span>
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5; color: #C5C6CB;"><a href="https://festivetechcalendar.com" style="color: #FFC000;">Festive Tech Calendar 2026</a> · <span style="white-space: nowrap;">Sun, Dec 27, 2026, 10:00</span></span>
         <span style="font-size: 15px; line-height: 1.6; color: #C5C6CB;">Native Azure observability from end to end, walked through in the order of the Well-Architected phases: instrument, collect and store, model, visualise, act.</span>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Azure Monitor</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Observability</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">WAF</span></div>
+        <span style="font-size: 15px; line-height: 1.6; color: #C5C6CB;">Shown live on Santa Observable Factory, an open-source demo app: six .NET services on Azure Container Apps with OpenTelemetry, service groups, SLIs, a health model and the Azure Copilot Observability Agent. Break it on purpose and watch who notices.</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Azure Monitor</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Observability</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">WAF</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">OpenTelemetry</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Demo app</span></div>
       </div>
       <div class="talk-actions" style="display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 180px;">
         <a href="https://festivetechcalendar.com" style="font-family: 'Archivo Narrow', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFC000; border: 1px solid #FFC000; padding: 11px 16px; text-align: center;" style-hover="background: rgba(255,192,0,0.08);">Festive Tech Calendar</a>
+        <a href="https://github.com/pawelsiwek/santa-observability-factory" target="_blank" rel="noopener" style="font-family: 'Archivo Narrow', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFC000; border: 1px solid #FFC000; padding: 11px 16px; text-align: center;" style-hover="background: rgba(255,192,0,0.08);">Demo repo</a>
       </div>
     </div>
 
@@ -160,6 +149,20 @@
       </div>
     </div>
 
+    <div class="reveal talk-card" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; background: #121829; border: 1px solid #26304B; border-left: 3px solid #29B6F6; padding: 24px;" style-hover="border-color: #29B6F6;">
+      <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+        <div class="talk-meta" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; font-family: 'Archivo Narrow', sans-serif; font-size: 12px; letter-spacing: 0.16em; color: #6C7285;">
+          <span style="color: #29B6F6;">PL</span><span>GUEST SESSION</span><span>ON-SITE</span><span>90 MIN</span><span style="color: #29B6F6; border: 1px solid #29B6F6; padding: 2px 6px;">DELIVERED</span>
+        </div>
+        <span class="talk-title" style="font-family: Anton, sans-serif; font-size: 26px; line-height: 1.06; text-transform: uppercase;">Za kulisami chmury <span style="color: #29B6F6;">i dark factory</span></span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5; color: #C5C6CB;">Gdańsk University of Technology, Faculty of Management and Economics · <em>Za kulisami biznesu</em> series · <span style="white-space: nowrap;">Dec 8, 2026</span></span>
+        <span style="font-size: 15px; line-height: 1.6; color: #C5C6CB;">It's 3 AM, production is down, and every minute costs around $15,000. Who wakes up: a person or an agent? This lecture opened with that question and followed it through twelve months in which AI rebuilt how Dynatrace builds software.</span>
+        <span style="font-size: 15px; line-height: 1.6; color: #C5C6CB;">The story runs through Bluebox, the production agent system I architect. Agents now pick up issues, write code and open pull requests. An AI reviewer checks each one against the requirements, the documented architecture and the tests. The manual review of every PR is gone, but a human still decides every merge. The "dark factory" is real, and it still has someone standing at the switch.</span>
+        <span style="font-size: 15px; line-height: 1.6; color: #C5C6CB;">The room was business analytics and management students, so the hard questions were not about code. If agents write the code, what is the work left for people? The answers were requirements and decomposition, domain knowledge, product management, and a manager who is accountable for output they didn't write. We closed on the bill: FinOps for AI, measuring adoption honestly, and the dark side, from CrowdStrike-scale outages to tokens burned for show.</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">AI</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Dark factory</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Agents</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Bluebox</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">FinOps</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #29B6F6; border: 1px solid #26304B; padding: 4px 9px;">Management</span></div>
+      </div>
+    </div>
+
     <div class="reveal talk-card" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; background: #121829; border: 1px solid #26304B; border-left: 3px solid #5BC9B0; padding: 24px;" style-hover="border-color: #5BC9B0;">
       <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
         <div class="talk-meta" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; font-family: 'Archivo Narrow', sans-serif; font-size: 12px; letter-spacing: 0.16em; color: #6C7285;">
@@ -180,6 +183,7 @@
     <div class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding-top: 14px;">
       <span style="font-family: 'Archivo Narrow', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #6C7285;">WHERE I HAVE SPOKEN</span>
       <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C5C6CB; border: 1px solid #26304B; padding: 8px 12px;">Gdańsk University of Technology (WZiE), guest session <span style="color: #6C7285;">· Dec 2026</span></span>
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C5C6CB; border: 1px solid #26304B; padding: 8px 12px;"><a href="https://luma.com/tjq6i6s5" style="color: #C5C6CB;">Dev Days Gdańsk</a>, GitHub Copilot workshop (host) <span style="color: #6C7285;">· Oct 2026</span></span>
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C5C6CB; border: 1px solid #26304B; padding: 8px 12px;">AI&lt;&gt;BA Conference, Katowice <span style="color: #6C7285;">· Oct 2026</span></span>
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C5C6CB; border: 1px solid #26304B; padding: 8px 12px;">WeAreDevelopers World Congress, Berlin / VoD <span style="color: #6C7285;">· Jul 2026</span></span>
